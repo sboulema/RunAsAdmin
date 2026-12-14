@@ -28,13 +28,13 @@ jobs:
           version: ${{ env.version }}
 
       - name: Update Vsix Version
-        uses: cezarypiatek/VsixVersionAction@1.0
+        uses: cezarypiatek/VsixVersionAction@1.2
         with:
           version: ${{ env.version }}
           vsix-manifest-file: 'RunAsAdmin\source.extension.vsixmanifest'
 
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v1.0.2
+        uses: microsoft/setup-msbuild@v3
 
       - name: NuGet restore
         run: nuget restore RunAsAdmin.slnx
