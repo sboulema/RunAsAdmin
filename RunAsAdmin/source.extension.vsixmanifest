@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
-    <Metadata>
-        <Identity Id="dda2a29d-8fd9-4131-adc5-afcf6ef36b25" Version="2.0" Language="en-US" Publisher="Samir L. Boulema" />
-        <DisplayName>RunAsAdmin</DisplayName>
-        <Description xml:space="preserve">Run Visual Studio as administrator</Description>
-        <MoreInfo>https://github.com/sboulema/RunAsAdmin</MoreInfo>
-        <License>Resources\License.txt</License>
-        <GettingStartedGuide>https://github.com/sboulema/RunAsAdmin/blob/master/README.md</GettingStartedGuide>
-        <ReleaseNotes>https://github.com/sboulema/RunAsAdmin/releases</ReleaseNotes>
-        <Icon>Resources\RunAsAdmin.png</Icon>
-        <PreviewImage>Resources\RunAsAdmin.png</PreviewImage>
-        <Tags>Run As, Admin, Administrator, Root</Tags>
-    </Metadata>
-    <Installation InstalledByMsi="false">
-        <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[15.0,17.0)" />
-        <InstallationTarget Version="[17.0,18.0)" Id="Microsoft.VisualStudio.Community">
-            <ProductArchitecture>amd64</ProductArchitecture>
-        </InstallationTarget>
-    </Installation>
-    <Dependencies>
-        <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.5,)" />
-    </Dependencies>
-    <Assets>
-        <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
-    </Assets>
-    <Prerequisites>
-        <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[15.0,)" DisplayName="Visual Studio core editor" />
-    </Prerequisites>
+  <Metadata>
+    <Identity Id="dda2a29d-8fd9-4131-adc5-afcf6ef36b25" Version="2.0" Language="en-US" Publisher="Samir L. Boulema" />
+    <DisplayName>RunAsAdmin</DisplayName>
+    <Description xml:space="preserve">Run Visual Studio as administrator</Description>
+    <MoreInfo>https://github.com/sboulema/RunAsAdmin</MoreInfo>
+    <License>Resources\License.txt</License>
+    <GettingStartedGuide>https://github.com/sboulema/RunAsAdmin/blob/master/README.md</GettingStartedGuide>
+    <ReleaseNotes>https://github.com/sboulema/RunAsAdmin/releases</ReleaseNotes>
+    <Icon>Resources\RunAsAdmin.png</Icon>
+    <PreviewImage>Resources\RunAsAdmin.png</PreviewImage>
+    <Tags>Run As, Admin, Administrator, Root</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[15.0,17.0)" />
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.5,)" d:Source="Manual" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" d:Source="Project" d:ProjectName="%CurrentProject%" />
+  </Assets>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[15.0,)" />
+  </Prerequisites>
 </PackageManifest>

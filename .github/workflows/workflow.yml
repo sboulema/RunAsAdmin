@@ -5,18 +5,22 @@ on:
     branches:
       - main
       - 'feature/**'
+  pull_request:
+
+permissions:
+  contents: read
 
 env:
-  version: '2.0.${{ github.run_number }}'
-  repoUrl: ${{ github.server_url }}/${{ github.repository }}
+  version: '3.0.${{ github.run_number }}'
+  vsixPath: RunAsAdmin/bin/release/RunAsAdmin.vsix
 
 jobs:
   build:
-    name: Build
+    name: 🛠️ Build
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2   
+        uses: actions/checkout@v7   
 
       - name: Update Assembly Version
         uses: dannevesdantas/set-version-assemblyinfo@v.1.0.0
@@ -33,15 +37,15 @@ jobs:
         uses: microsoft/setup-msbuild@v1.0.2
 
       - name: NuGet restore
-        run: nuget restore RunAsAdmin.sln
+        run: nuget restore RunAsAdmin.slnx
 
       - name: Build VSIX
-        run: msbuild RunAsAdmin.sln /t:Rebuild /p:Configuration=Release
+        run: msbuild RunAsAdmin.slnx /t:Rebuild /p:Configuration=Release
         env: 
           DeployExtension: False
 
       - name: Publish Build Artifacts
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: RunAsAdmin
           path: |
@@ -50,17 +54,23 @@ jobs:
             readme.md
 
   release:
-    name: Release
+    if: github.ref_name == 'main'
+    name: 🚀 Release
     needs: build
     runs-on: windows-latest
     environment: Release
+    permissions:
+      contents: write   # tag + GitHub release
+      id-token: write   # OIDC trusted publishing to the Marketplace
     steps:
       - name: Download artifact
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
 
       - name: Tag release
         id: tag_release
-        uses: mathieudutour/github-tag-action@v5.6
+        uses: mathieudutour/github-tag-action@v7
         with:
           custom_tag: '${{ env.version }}'
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -71,19 +81,17 @@ jobs:
           tag: ${{ steps.tag_release.outputs.new_tag }}
           name: ${{ steps.tag_release.outputs.new_tag }}
           body: ${{ steps.tag_release.outputs.changelog }}
-          artifacts: "**/*.vsix"
-          
+          artifacts: ${{ env.vsixPath }}
+          skipIfReleaseExists: true
+         
       - name: Publish to Marketplace
-        uses: cezarypiatek/VsixPublisherAction@0.1
+        uses: madskristensen/publish-marketplace@v2
         with:
-          extension-file: RunAsAdmin/RunAsAdmin/bin/release/RunAsAdmin.vsix
-          publish-manifest-file: RunAsAdmin/publish-manifest.json
-          personal-access-code: ${{ secrets.VS_PUBLISHER_ACCESS_TOKEN }}
+          extension-file: ${{ env.vsixPath }}
+          publish-manifest-file: publish-manifest.json
+          oidc: true
 
       - name: Publish to Open VSIX Gallery
-        uses: leandro-hermes/action-upload-file@v1.1.0
+        uses: madskristensen/publish-vsixgallery@v1
         with:
-          host: 'www.vsixgallery.com'
-          path: '/api/upload?repo=${{ env.repoUrl }}&issuetracker=${{ env.repoUrl }}/issues'
-          https: true 
-          filePath: RunAsAdmin/RunAsAdmin/bin/release/RunAsAdmin.vsix
+          vsix-file: ${{ env.vsixPath }}
